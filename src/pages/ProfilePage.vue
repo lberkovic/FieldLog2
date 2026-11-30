@@ -1,13 +1,8 @@
 <template>
-  <q-page class="q-pa-md">
-    <h1 class="text-h5">Profil</h1>
-    <p>Ovdje će se prikazivati podaci korisnika.</p>
-    <div>
-      Ova stranica služi za prikaz podataka korisnika. Možete ih pregledavati.
-    </div>
-  </q-page>
-    <q-page class="q-pa-lg" v-if="currentUser">
+  <q-page class="q-pa-lg" v-if="currentUser">
     <div class="text-h5 q-mb-sm">Korisnički profil</div>
+    <h3>Dobrodošli {{ currentUser.ime }}</h3>
+      <h4>Dobrodošli {{ currentUser.email }}</h4>
     <p>Prijavljeni ste kao: {{ currentUser.ime }} {{ currentUser.prezime }}</p>
     <q-form @submit="spremi" class="q-gutter-md" style="max-width: 420px">
       <q-input v-model="ime" label="Ime" outlined
@@ -21,13 +16,12 @@
       <q-btn label="Odjava" outline color="dark" @click="odjavi" />
     </q-form>
   </q-page>
-
 </template>
-
+ 
 <script setup>
 import { ref } from 'vue';
 import { useRouter } from 'vue-router';
-import { currentUser, updateProfile, logout } from '..auth/services/auth.js';
+import { currentUser, updateProfile, logout } from '../services/auth.js';
 const router = useRouter();
 const ime = ref(currentUser.value?.ime || '');
 const prezime = ref(currentUser.value?.prezime || '');

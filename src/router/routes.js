@@ -1,7 +1,8 @@
 const routes = [
   {
     path: '/',
-    component: () => import('../layouts/MainLayout.vue'),
+    //component: () => import('layouts/MainLayout.vue'),
+    component: () => import('../layouts/MainLayout.vue'), //ovo je promjena Šimac
     children: [
       { path: '', component: () => import('../pages/HomePage.vue') },
       { path: 'prijava', component: () => import('../pages/LoginPage.vue') },

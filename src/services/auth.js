@@ -70,6 +70,7 @@ export function updateProfile(ime, prezime, email) {
   if (index === -1) throw new Error('Korisnički račun nije pronađen.');
   users[index].ime = ime.trim();
   users[index].prezime = prezime.trim();
+  users[index].grad = grad.trim();
   users[index].email = cleanEmail;
   localStorage.setItem(USERS_KEY, JSON.stringify(users));
   saveSession(users[index]);

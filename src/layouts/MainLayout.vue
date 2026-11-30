@@ -43,7 +43,7 @@ import { currentUser, logout } from '../services/auth.js';
 const router = useRouter();
 const drawer = ref(false);
 const privateMenu = [
-  { label: 'Moja opažanja', to: '/opazanja' },
+  { label: 'Pregled opažanja', to: '/opazanja' },
   { label: 'Novo opažanje', to: '/novo-opazanje' },
   { label: 'Detalji opažanja', to: '/opazanje/1' },
   { label: 'Senzori', to: '/senzori' },

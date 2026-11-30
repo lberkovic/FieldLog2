@@ -1,7 +1,7 @@
 const routes = [
   {
     path: '/',
-    component: () => import('layouts/MainLayout.vue'),
+    component: () => import('../layouts/MainLayout.vue'),
     children: [
       { path: '', component: () => import('../pages/HomePage.vue') },
       { path: 'prijava', component: () => import('../pages/LoginPage.vue') },
@@ -18,6 +18,6 @@ const routes = [
         meta: { requiresAuth: true } }
     ]
   },
-  { path: '/:catchAll(.*)*', component: () => import('pages/ErrorNotFound.vue') }
+  { path: '/:catchAll(.*)*', component: () => import('../pages/ErrorNotFound.vue') }
 ];
 export default routes;
